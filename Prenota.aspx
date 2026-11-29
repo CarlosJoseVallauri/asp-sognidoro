@@ -1,7 +1,7 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Prenota.aspx.cs" Inherits="Verifica.Prenota" MasterPageFile="~/Site.Master" %>
 
 <asp:Content ID="cntPrenota" ContentPlaceHolderID="MainContent" runat="server">
-       <div class="container mt-5">
+    <div class="container mt-5">
         <div class="row justify-content-center">
             <div class="col-md-6">
 
@@ -20,12 +20,13 @@
                                 runat="server"
                                 TextMode="Date"
                                 CssClass="form-control" />
-                            <asp:CustomValidator                                 
-                                ErrorMessage="Inserisci una data futura rispetto a quella odierna" 
-                                ControlToValidate="txtIngresso" 
-                                runat="server"  
+                            <asp:CustomValidator
+                                ErrorMessage="Inserisci una data futura rispetto a quella odierna"
+                                ControlToValidate="txtIngresso"
+                                runat="server"
                                 CssClass="text-danger"
-                                OnServerValidate="dateNow_Validate" />
+                                OnServerValidate="dateNow_Validate"
+                                ClientValidationFunction="dateValidator" />
                         </div>
 
                         <!-- Data uscita -->
@@ -36,13 +37,13 @@
                                 runat="server"
                                 TextMode="Date"
                                 CssClass="form-control" />
-                            <asp:CompareValidator 
-                                ErrorMessage="La data di uscita non può essere prima della data di ingresso" 
-                                ControlToValidate="txtUscita" 
-                                ControlToCompare="txtIngresso" 
-                                runat="server" 
-                                Operator="GreaterThan" 
-                                CssClass="text-danger"/>
+                            <asp:CompareValidator
+                                ErrorMessage="La data di uscita non può essere prima della data di ingresso"
+                                ControlToValidate="txtUscita"
+                                ControlToCompare="txtIngresso"
+                                runat="server"
+                                Operator="GreaterThan"
+                                CssClass="text-danger" />
                         </div>
 
                         <!-- Posti letto -->
@@ -74,5 +75,17 @@
 
             </div>
         </div>
-    </div>
+    </div>
+    <script>
+    function dateValidator(_: object, args: { Value: string, IsValid: boolean }) {
+        const parts = args.Value.split('-').map(p => parseInt(p, 10));
+        if (parts.length !== 3) { args.IsValid = false; return; }
+
+        const selected = new Date(parts[0], parts[1] - 1, parts[2]);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        args.IsValid = selected > today;
+    }
+    </script>
 </asp:Content>

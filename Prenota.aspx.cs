@@ -19,6 +19,12 @@ namespace Verifica
             if (utente is null)
             {
                 Response.Redirect("~/");
+                return;
+            }
+            if (utente.Admin)
+            {
+                Response.Redirect("~/Prenotazioni");
+                return;
             }
         }
         protected void btn_Click(object sender, EventArgs e)
