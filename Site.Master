@@ -54,8 +54,6 @@
     function preventAdmin() {
         const isAdmin = '<%= ((Verifica.Models.Utente)Session["user"])?.Admin.ToString().ToLower() %>'.toString() === "true";
 
-        console.log(isAdmin);
-
         if (isAdmin) { 
             alert("Gli amministratori non possono accedere alla pagina di prenotazione.");
         }
