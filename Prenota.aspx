@@ -78,7 +78,7 @@
         </div>
     </div>
     <script>
-    function dateValidator(_: object, args: { Value: string, IsValid: boolean }) {
+    function dateValidator(_, args) {
         const parts = args.Value.split('-').map(p => parseInt(p, 10));
         if (parts.length !== 3) { args.IsValid = false; return; }
 
