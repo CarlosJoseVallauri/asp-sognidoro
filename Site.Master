@@ -10,6 +10,17 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/js/all.min.js" integrity="sha512-6sSYJqDreZRZGkJ3b+YfdhB3MzmuP9R7X1QZ6g5aIXhRvR1Y/N/P47jmnkENm7YL3oqsmI6AK+V6AD99uWDnIw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     </asp:ContentPlaceHolder>
+    <script>
+        function preventAdmin() {
+            const isAdmin = '<%= ((Verifica.Models.Utente)Session["user"])?.Admin.ToString().ToLower() %>'.toString() === "true";
+
+            if (isAdmin) {
+                alert("Gli amministratori non possono accedere alla pagina di prenotazione.");
+            }
+
+            return !isAdmin;
+        }
+    </script>
 </head>
 <body>
     <form runat="server">
@@ -28,7 +39,7 @@
                                 <li class="nav-item"><a class="nav-link" href="Prenotazioni">Prenotazioni</a></li>
                                 <li class="nav-item"><a class="nav-link" href="Prenota" onclick="return preventAdmin();">Prenota</a></li>
                             </ul>
-                            <asp:Label ID="lblUser" runat="server" />
+                            <asp:Label CssClass="text-white" ID="lblUser" runat="server" />
                         </div>
                     </div>
                 </nav>
@@ -49,15 +60,3 @@
     </form>
 </body>
 </html>
-
-<script>
-    function preventAdmin() {
-        const isAdmin = '<%= ((Verifica.Models.Utente)Session["user"])?.Admin.ToString().ToLower() %>'.toString() === "true";
-
-        if (isAdmin) { 
-            alert("Gli amministratori non possono accedere alla pagina di prenotazione.");
-        }
-
-        return !isAdmin;
-    }
-</script>
