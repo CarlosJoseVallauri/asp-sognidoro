@@ -52,8 +52,8 @@ public static class SQLServer
         }
     }
 
-    public static T Scalar<T>(string SQL) where T : class => Scalar<T>(SQL, new Dictionary<string, object>());
-    public static T Scalar<T>(string SQL, Dictionary<string, object> Params) where T : class
+    public static T Scalar<T>(string SQL) => Scalar<T>(SQL, new Dictionary<string, object>());
+    public static T Scalar<T>(string SQL, Dictionary<string, object> Params)
     {
         using (var Connection = new SqlConnection(connectionString))
         using (var Command = Connection.CreateCommand())
@@ -67,7 +67,7 @@ public static class SQLServer
 
             Connection.Open();
 
-            return (Command.ExecuteScalar()) as T;
+            return (T)(Command.ExecuteScalar());
         }
     }
 }

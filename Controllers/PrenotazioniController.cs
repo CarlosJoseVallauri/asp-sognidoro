@@ -51,6 +51,17 @@ namespace Verifica.Controllers
 
         internal static bool Add(Prenotazione prenotazione)
         {
+            if (SQLServer.Scalar<int>("SELECT COUNT(*) FROM Prenotazioni WHERE dataIngresso <= @dataUscita AND dataUscita >= @dataIngresso;", 
+                new Dictionary<string, object>() 
+                {
+                    { "@dataIngresso", prenotazione.DataIngresso },
+                    { "@dataUscita", prenotazione.DataUscita }
+                }
+            ) > 0)
+            {
+                return false;
+            }
+
             return SQLServer.NonQuery("INSERT INTO Prenotazioni (cod_utente, dataIngresso, dataUscita, postiLetto) VALUES (@cod_utente, @dataIngresso, @dataUscita, @postiLetto)", 
                 new Dictionary<string, object>()
                 {

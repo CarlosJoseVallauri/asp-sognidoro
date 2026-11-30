@@ -15,12 +15,15 @@ namespace Verifica
         Utente utente { get; set; }
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (IsPostBack)
+                return;
+
             utente = (Utente)Session["user"];
 
             if (utente is null)
             {
                 Session["username"] = null;
-                Response.Redirect("~/");
+                Response.Redirect("/");
                 return;
             }
 

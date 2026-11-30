@@ -16,7 +16,7 @@ namespace Verifica
         {
             if (!(Session["user"] is null))
             {
-                Response.Redirect("./Prenotazioni");
+                Response.Redirect("Prenotazioni");
             }
         }
 
@@ -35,7 +35,8 @@ namespace Verifica
             }
 
             Session["user"] = user;
-            Response.Redirect("~/Prenotazioni");
+
+            Response.Redirect("Prenotazioni");
         }
     }
 }

@@ -18,12 +18,12 @@ namespace Verifica
             utente = (Utente)Session["user"];
             if (utente is null)
             {
-                Response.Redirect("~/");
+                Response.Redirect("/");
                 return;
             }
             if (utente.Admin)
             {
-                Response.Redirect("~/Prenotazioni");
+                Response.Redirect("Prenotazioni");
                 return;
             }
         }
@@ -45,7 +45,7 @@ namespace Verifica
                 return;
             }
 
-            Response.Redirect("~/Prenotazioni");
+            Response.Redirect("Prenotazioni");
         }
 
         protected void dateNow_Validate(object source, ServerValidateEventArgs args)

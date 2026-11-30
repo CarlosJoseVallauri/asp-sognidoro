@@ -43,7 +43,8 @@
                                 ControlToCompare="txtIngresso"
                                 runat="server"
                                 Operator="GreaterThan"
-                                CssClass="text-danger" />
+                                CssClass="text-danger"
+                                Display="Dynamic"/>
                         </div>
 
                         <!-- Posti letto -->

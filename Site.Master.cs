@@ -1,9 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Web.UI;
-using System.Web.UI.WebControls;
 using Verifica.Models;
 
 namespace Verifica
@@ -15,6 +11,14 @@ namespace Verifica
             if (!IsPostBack && !(Session["user"] is null))
             { 
                 lblUser.Text = $"{((Utente)Session["user"]).Username} - {((Utente)Session["user"]).Email}";
+                btnLogin.Text = "Logout";
+                btnLogin.Attributes["href"] = "Logout";
+            }
+
+            if (Session["user"] is null) 
+            {
+                btnLogin.Text = "Login";
+                btnLogin.Attributes["href"] = "/";
             }
         }
     }
